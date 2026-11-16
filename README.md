@@ -11,7 +11,7 @@ geometry programme.
 - Exact affine pullback for patch-coordinate changes.
 - Gradient and Hessian covariance under affine coordinate transformations.
 - **G2 affine coordinate jets**: exact, dimension-agnostic affine maps and complete scalar differential-jet transformations through arbitrary finite order.
-- **G1 general local spaces**: finite-dimensional basis representations,
+- **G3 general interface compatibility**: exact assembly of heterogeneous patch-local linear operators, multi-patch compatibility equations, residual evaluation and affine solution families.\n- **G1 general local spaces**: finite-dimensional basis representations,
   abstract linear functionals, exact interpolation systems, and explicit
   affine solution families for underdetermined data.
 - Reproducible tests for local unisolvence, exact interpolation, nullspace
