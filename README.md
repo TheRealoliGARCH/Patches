@@ -10,6 +10,7 @@ geometry programme.
 - Exact rational interpolation using Python's `fractions.Fraction`.
 - Exact affine pullback for patch-coordinate changes.
 - Gradient and Hessian covariance under affine coordinate transformations.
+- **G2 affine coordinate jets**: exact, dimension-agnostic affine maps and complete scalar differential-jet transformations through arbitrary finite order.
 - **G1 general local spaces**: finite-dimensional basis representations,
   abstract linear functionals, exact interpolation systems, and explicit
   affine solution families for underdetermined data.

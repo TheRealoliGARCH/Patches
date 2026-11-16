@@ -1,5 +1,7 @@
 """Exact-arithmetic primitives for G9PRSF experiments."""
 
+from .coordinate_jets import AffineCoordinateMap, transform_jet
+
 from .hermite_bicubic import (
     DERIVATIVE_FUNCTIONALS,
     GEOMETRIC_NODES,
@@ -17,6 +19,8 @@ from .local_spaces import (
 )
 
 __all__ = [
+    "AffineCoordinateMap",
+    "transform_jet",
     "DERIVATIVE_FUNCTIONALS",
     "GEOMETRIC_NODES",
     "interpolate",
