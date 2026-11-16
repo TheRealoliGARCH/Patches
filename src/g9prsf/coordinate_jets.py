@@ -9,7 +9,6 @@ All arithmetic is exact over fractions.Fraction.
 from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction
-from math import prod
 from typing import Mapping
 
 Q = Fraction
