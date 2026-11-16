@@ -42,13 +42,22 @@ def _trace_of_monomial(
     if dx_order > i:
         return (Q(0),) * 4
     factor = Q(_falling(i, dx_order)) * x_edge ** (i - dx_order) / sx**dx_order
-    return tuple(
-        factor
-        * Q(comb(j, k))
-        * eta0 ** (j - k)
-        * eta1**k
-        for k in range(4)
-    ) if j < 4 else (Q(0),) * 4
+    # Terms with k > j have zero binomial coefficient. Skip them
+    # before evaluating eta0**(j-k): at eta0=0 the formal expression
+    # would otherwise attempt 0 raised to a negative power. This is the
+    # exact polynomial-limit convention for the vanishing terms.
+    coefficients = []
+    for k in range(4):
+        if k > j:
+            coefficients.append(Q(0))
+            continue
+        coefficients.append(
+            factor
+            * Q(comb(j, k))
+            * eta0 ** (j - k)
+            * eta1**k
+        )
+    return tuple(coefficients)
 
 
 def _patch_trace_row(
