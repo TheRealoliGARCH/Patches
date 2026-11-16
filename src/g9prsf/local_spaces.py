@@ -81,8 +81,8 @@ def _rref(
 ) -> tuple[list[list[Q]], tuple[int, ...]]:
     """Compute exact reduced row-echelon form and coefficient pivots."""
     rows = [[Q(value) for value in row] for row in matrix]
-    if any(len(row) != n_columns for row in rows):
-        raise ValueError("matrix rows have inconsistent lengths")
+    if any(len(row) != n_columns + 1 for row in rows):
+        raise ValueError("expected an augmented matrix with one rhs column")
 
     pivot_columns: list[int] = []
     pivot_row = 0
