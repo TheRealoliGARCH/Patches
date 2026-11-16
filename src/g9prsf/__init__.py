@@ -10,6 +10,11 @@ from .hermite_bicubic import (
     pullback_affine,
     evaluate_derivative,
 )
+from .interface_compatibility import (
+    CompatibilityEquation,
+    PatchBlock,
+    PatchCompatibilitySystem,
+)
 from .local_spaces import (
     AffineSolution,
     FiniteDimensionalSpace,
@@ -27,6 +32,9 @@ __all__ = [
     "interpolation_matrix",
     "pullback_affine",
     "evaluate_derivative",
+    "CompatibilityEquation",
+    "PatchBlock",
+    "PatchCompatibilitySystem",
     "AffineSolution",
     "FiniteDimensionalSpace",
     "LinearFunctional",
