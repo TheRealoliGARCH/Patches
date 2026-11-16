@@ -45,3 +45,24 @@ def test_incomplete_jet_is_rejected_instead_of_assuming_zero():
     )
     with pytest.raises(ValueError, match="incomplete"):
         transform_jet({(0, 0): F(0), (1, 0): F(1)}, coordinate_map)
+
+def test_third_order_jet_in_three_dimensions():
+    from itertools import product
+
+    coordinate_map = AffineCoordinateMap(
+        ((F(2), F(0), F(0)), (F(0), F(3), F(0)), (F(0), F(0), F(4))),
+        (F(0), F(0), F(0)),
+    )
+    # Complete third-order jet of f(x,y,z)=xyz at the origin.
+    physical_jet = {
+        index: F(1) if index == (1, 1, 1) else F(0)
+        for index in product(range(4), repeat=3)
+        if sum(index) <= 3
+    }
+    local_jet = transform_jet(physical_jet, coordinate_map)
+    assert local_jet[(1, 1, 1)] == 24
+    assert all(
+        value == 0
+        for index, value in local_jet.items()
+        if index != (1, 1, 1)
+    )
