@@ -25,7 +25,7 @@ def test_real_roots_outside_unit_interval_are_excluded():
     assert isolate_real_roots((6, -1, -2, 1), 0, 1) == ()
 
 def test_one_root_is_certified_in_unit_interval():
-    roots = isolate_real_roots((-2, 0, 1), 0, 1)
+    roots = isolate_real_roots((Fraction(-1, 4), 0, 1), 0, 1)
     assert len(roots) == 1
     assert roots[0].lower < Fraction(1, 2) < roots[0].upper
 
