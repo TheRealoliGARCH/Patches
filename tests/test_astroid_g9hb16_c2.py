@@ -87,7 +87,7 @@ def test_c2_segments_are_transversely_constant_and_exact_rational():
             assert all(isinstance(value, F) for value in reference)
 
 
-def test_c2_sampled_error_is_exact_and_endpoints_are_interpolated():
+def test_c2_sampled_error_is_exact_and_preserved_knots_are_interpolated():
     patches = astroid_g9hb16_c2_approximations(1)
     samples = (F(0), F(1, 4), F(1, 2), F(3, 4), F(1))
 
@@ -95,8 +95,16 @@ def test_c2_sampled_error_is_exact_and_endpoints_are_interpolated():
         error = patch.sampled_max_error(samples)
         assert isinstance(error, F)
         assert error >= 0
-        assert patch.coordinate_error(0) == (F(0), F(0))
-        assert patch.coordinate_error(1) == (F(0), F(0))
+
+    for arc_index in range(4):
+        group = patches[4 * arc_index : 4 * (arc_index + 1)]
+        for patch, parameter in (
+            (group[0], 0),
+            (group[1], 1),
+            (group[2], 0),
+            (group[3], 1),
+        ):
+            assert patch.coordinate_error(parameter) == (F(0), F(0))
 
 
 def test_c2_diagnostic_rejects_wrong_count_and_order():
