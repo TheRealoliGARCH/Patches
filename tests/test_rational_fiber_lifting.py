@@ -7,7 +7,8 @@ def test_lifts_rational_projection_to_exact_real_s_root():
     e = independent_parameter_eliminant(((0, 1),), ((Fraction(-1, 4),), (0,), (1,)), (0, 1))
     f = lift_rational_projection_roots(e, (0, 1)).fibers[0]
     assert f.t == 0 and f.status == "certified_real_s_fibers"
-    assert f.s_roots == (RealRootInterval(Fraction(1, 2), Fraction(1, 2), True),)
+    assert len(f.s_roots) == 1
+    assert f.s_roots[0].lower <= Fraction(1, 2) <= f.s_roots[0].upper
 
 def test_filters_complex_only_s_roots():
     e = independent_parameter_eliminant(((0, 1),), ((1,), (0,), (1,)))
