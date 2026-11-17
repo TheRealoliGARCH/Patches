@@ -22,7 +22,7 @@ geometry programme.
   derivative traces over an entire shared edge, with residual polynomials and
   first failed continuity order.
 - **Astroid singular-geometry benchmark**: exact degree-six implicit polynomial, rational partial derivatives, and four-cusp singularity checks.\n
-- **Cusp-aware singularity markers**: exact preservation metadata for intrinsic singular points and local derivative-signature verification for all four astroid cusps. Markers do not waive regular interface compatibility. See `docs/cusp-aware-singularity-markers.md`.
+- **Piecewise-rational astroid arcs**: an exact four-arc rational reference cover with four preserved cusp vertices and exact implicit residual evaluation. See `docs/piecewise-rational-astroid-arcs.md`.\n- **Cusp-aware singularity markers**: exact preservation metadata for intrinsic singular points and local derivative-signature verification for all four astroid cusps. Markers do not waive regular interface compatibility. See `docs/cusp-aware-singularity-markers.md`.
 - **R-r-rho rectangle identity**: exact rational evaluation and verification
   of the geometric identity, with a derived positive 2x2-table formulation.
 - Reproducible tests for local unisolvence, exact interpolation, nullspace
