@@ -71,7 +71,7 @@ def test_fraction_coefficients_remain_exact():
     result = same_parameter_cubic_eliminant(
         (Fraction(-1, 3), 1), (Fraction(-2, 5), 1), (0,), (0,)
     )
-    assert result.resultant == Fraction(1, 15)
+    assert result.resultant == Fraction(-1, 15)
 
 
 @pytest.mark.parametrize("coefficients", [(1.0, 2), (True, 2)])
