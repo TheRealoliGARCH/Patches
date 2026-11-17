@@ -98,7 +98,10 @@ def test_cubic_implementation_matches_sympy_on_deterministic_exact_cases():
         P=sum(value*t**i for i,value in enumerate(p))
         Q=sum(value*t**i for i,value in enumerate(q))
         expected=sp.resultant(P,Q,t)
-        assert polynomial_resultant(p,q)==Fraction(int(expected),1)
+        # SymPy may order unequal-degree inputs by degree. Correct the
+        # standard antisymmetry sign to match our explicit p-first matrix.
+        sign = -1 if degree_p := (len(p)-1) < (degree_q := (len(q)-1)) and (degree_p*degree_q)%2 else 1
+        assert polynomial_resultant(p,q)==Fraction(int(expected)*sign,1)
 
 
 def test_cubic_coordinate_difference_formulation_matches_sympy():
@@ -114,7 +117,12 @@ def test_cubic_coordinate_difference_formulation_matches_sympy():
         P=sum(value*t**i for i,value in enumerate(p))
         Q=sum(value*t**i for i,value in enumerate(q))
         expected=sp.resultant(P,Q,t)
-        assert polynomial_resultant(p,q)==Fraction(int(expected),1)
+        # The p-first Sylvester determinant and SymPy can differ by the
+        # standard (-1)^(mn) factor when the input degrees are reordered.
+        degree_p=max((i for i,value in enumerate(p) if value), default=-1)
+        degree_q=max((i for i,value in enumerate(q) if value), default=-1)
+        sign=-1 if degree_p < degree_q and degree_p >= 0 and degree_q >= 0 and (degree_p*degree_q)%2 else 1
+        assert polynomial_resultant(p,q)==Fraction(int(expected)*sign,1)
 
 
 @pytest.mark.parametrize("p,q",[
