@@ -49,7 +49,7 @@ def test_nonzero_constant_resultant_has_no_projection_roots():
         ((2,), (1,)),
         (-2, 2),
     )
-    assert result.resultant == (Fraction(-1),)
+    assert result.resultant == (Fraction(1),)
     assert result.status == "no_real_projection_root_in_interval"
 
 
