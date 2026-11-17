@@ -152,3 +152,10 @@ def isolate_real_roots(
     subdivide(left, right, _root_count(sturm, left, right))
     roots.extend(isolated)
     return tuple(sorted(roots, key=lambda item: item.lower))
+
+
+def polynomial_gcd(
+    first: Sequence[ExactScalar], second: Sequence[ExactScalar]
+) -> Polynomial:
+    """Return the monic exact gcd; the zero polynomial is represented by ()."""
+    return _gcd(_coerce(first), _coerce(second))
