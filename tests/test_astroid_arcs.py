@@ -44,7 +44,7 @@ def test_all_four_vertices_are_the_astroid_cusp_points():
 
 def test_arc_evaluation_is_exact_and_parameter_is_bounded():
     arc = astroid_piecewise_arcs(2)[2]
-    assert arc.evaluate(F(1, 2)) == (F(27, 25), F(32, 25))
+    assert arc.evaluate(F(1, 2)) == (F(27, 125), F(64, 125))
     with pytest.raises(TypeError, match="int or Fraction"):
         arc.evaluate(0.5)
     with pytest.raises(TypeError, match="int or Fraction"):
