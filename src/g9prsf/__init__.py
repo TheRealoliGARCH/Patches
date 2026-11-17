@@ -4,6 +4,7 @@ from .astroid import astroid_cusp_points, astroid_implicit_derivative, astroid_p
 from .real_roots import RealRootInterval, isolate_real_roots, polynomial_gcd
 from .bivariate_eliminant import IndependentParameterEliminant, independent_parameter_eliminant
 from .curve_intersections import RationalCurveIntersection, verify_rational_parameter_pairs
+from .rational_fiber_lifting import RationalProjectionFiber, RationalFiberLifting, lift_rational_projection_roots
 from .cubic_eliminant import (
     SameParameterRealRootAnalysis,
     same_parameter_real_roots,
@@ -76,6 +77,9 @@ from .local_spaces import (
 __all__ = [
     "IndependentParameterEliminant",
     "independent_parameter_eliminant",
+    "RationalProjectionFiber",
+    "RationalFiberLifting",
+    "lift_rational_projection_roots",
     "RationalCurveIntersection",
     "verify_rational_parameter_pairs",
     "RealRootInterval",
