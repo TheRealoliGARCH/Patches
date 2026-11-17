@@ -161,8 +161,8 @@ def _minimum_displacement_values(
     baseline = (reference[0], Q(0), reference[2], Q(0), reference[4])
     base_derivative = _central_global_derivative(baseline)
 
-    first_basis = (Q(0), Q(1), Q(0), Q(0), Q(0))
-    third_basis = (Q(0), Q(0), Q(0), Q(1), Q(0))
+    first_basis = (baseline[0], Q(1), baseline[2], baseline[3], baseline[4])
+    third_basis = (baseline[0], baseline[1], baseline[2], Q(1), baseline[4])
     first_effect = _central_global_derivative(first_basis) - base_derivative
     third_effect = _central_global_derivative(third_basis) - base_derivative
 
