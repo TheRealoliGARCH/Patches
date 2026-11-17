@@ -18,11 +18,14 @@ geometry programme.
 - **Corner-irregularity diagnostics**: exact comparison of complete derivative
   jets at shared corners, including the first failed continuity order and
   per-patch rational residuals.
+- **Edge-wide compatibility diagnostics**: exact comparison of polynomial
+  derivative traces over an entire shared edge, with residual polynomials and
+  first failed continuity order.
 - **R-r-rho rectangle identity**: exact rational evaluation and verification
   of the geometric identity, with a derived positive 2x2-table formulation.
 - Reproducible tests for local unisolvence, exact interpolation, nullspace
   freedom, inconsistent data, reflection, derivative transformation laws,
-  corner compatibility, and the R-r-rho identity.
+  corner and edge compatibility, and the R-r-rho identity.
 
 ## Mathematical convention
 
@@ -56,6 +59,16 @@ compatibility, respectively. A successful finite-order check establishes
 compatibility only through the supplied order and only at that corner; it does
 not establish edge-wide smoothness. See
 `docs/corner-irregularity-diagnostics.md`.
+
+The edge diagnostic compares polynomial derivative traces indexed by
+`(dx, dy)` along a common parameter `t`. All patches must use the same
+physical coordinate convention and identical edge parameterization,
+orientation, and scale. Each trace is represented by exact coefficients in
+ascending powers of `t`. Equality of the canonical coefficient sequences
+establishes equality along the entire represented edge, not merely at sampled
+points. This is a polynomial-trace diagnostic; it does not yet derive traces
+automatically from patch coefficient vectors or handle non-polynomial trace
+spaces. See `docs/edge-wide-compatibility.md`.
 
 The R-r-rho module implements the rectangle ratios
 `R=x/(w-x)`, `r=y/(h-y)`, and `rho=xy/(wh-xy)`. It also provides a
