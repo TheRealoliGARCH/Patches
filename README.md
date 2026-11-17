@@ -15,11 +15,14 @@ geometry programme.
 - **G1 general local spaces**: finite-dimensional basis representations,
   abstract linear functionals, exact interpolation systems, and explicit
   affine solution families for underdetermined data.
+- **Corner-irregularity diagnostics**: exact comparison of complete derivative
+  jets at shared corners, including the first failed continuity order and
+  per-patch rational residuals.
 - **R-r-rho rectangle identity**: exact rational evaluation and verification
   of the geometric identity, with a derived positive 2x2-table formulation.
 - Reproducible tests for local unisolvence, exact interpolation, nullspace
   freedom, inconsistent data, reflection, derivative transformation laws,
-  and the R-r-rho identity.
+  corner compatibility, and the R-r-rho identity.
 
 ## Mathematical convention
 
@@ -44,6 +47,15 @@ Its nine geometric nodes form the tensor grid with coordinates `0, 1/2, 1`.
 The seven additional functionals are documented in
 `src/g9prsf/hermite_bicubic.py`. Their exact interpolation matrix has
 determinant `-1/262144`, so these sixteen functionals are unisolvent.
+
+The corner diagnostic compares partial derivatives indexed by `(dx, dy)`.
+All incident patch jets must be expressed in a common physical coordinate
+system and must contain the complete triangular jet through the tested order.
+A mismatch at order 0, 1, or 2 indicates failure of C0, C1, or C2 corner
+compatibility, respectively. A successful finite-order check establishes
+compatibility only through the supplied order and only at that corner; it does
+not establish edge-wide smoothness. See
+`docs/corner-irregularity-diagnostics.md`.
 
 The R-r-rho module implements the rectangle ratios
 `R=x/(w-x)`, `r=y/(h-y)`, and `rho=xy/(wh-xy)`. It also provides a
