@@ -2,6 +2,7 @@
 
 from .coordinate_jets import AffineCoordinateMap, transform_jet
 from .corner_diagnostics import CornerDiagnostic, CornerMismatch, diagnose_corner
+from .edge_diagnostics import EdgeDiagnostic, EdgeMismatch, diagnose_edge
 from .rectangle_identity import (
     RectangleRatios,
     identity_holds,
@@ -41,6 +42,9 @@ __all__ = [
     "CornerDiagnostic",
     "CornerMismatch",
     "diagnose_corner",
+    "EdgeDiagnostic",
+    "EdgeMismatch",
+    "diagnose_edge",
     "RectangleRatios",
     "rectangle_ratios",
     "identity_residual",
