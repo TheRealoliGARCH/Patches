@@ -1,7 +1,8 @@
 """Exact-arithmetic primitives for G9PRSF experiments."""
 
 from .astroid import astroid_cusp_points, astroid_implicit_derivative, astroid_polynomial_terms
-from .real_roots import RealRootInterval, isolate_real_roots\nfrom .cubic_eliminant import (
+from .real_roots import RealRootInterval, isolate_real_roots
+from .cubic_eliminant import (
     SameParameterEliminant,
     polynomial_resultant,
     same_parameter_cubic_eliminant,
@@ -69,7 +70,9 @@ from .local_spaces import (
 )
 
 __all__ = [
-    "RealRootInterval",\n    "isolate_real_roots",\n    "SameParameterEliminant",
+    "RealRootInterval",
+    "isolate_real_roots",
+    "SameParameterEliminant",
     "polynomial_resultant",
     "same_parameter_cubic_eliminant",
     "astroid_polynomial_terms",
