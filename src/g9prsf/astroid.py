@@ -1,9 +1,9 @@
-"Exact implicit geometry and cusp diagnostics for the astroid.
+"""Exact implicit geometry and cusp diagnostics for the astroid.
 
 The astroid of scale a > 0 is represented by the degree-six implicit
 polynomial (x**2 + y**2 - a**2)**3 + 27*a**2*x**2*y**2.
 All inputs and outputs use exact fractions; floating-point inputs are rejected.
-"
+"""
 from __future__ import annotations
 
 from fractions import Fraction
