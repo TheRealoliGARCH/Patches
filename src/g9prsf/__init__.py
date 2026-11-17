@@ -1,6 +1,17 @@
 """Exact-arithmetic primitives for G9PRSF experiments."""
 
 from .coordinate_jets import AffineCoordinateMap, transform_jet
+from .rectangle_identity import (
+    RectangleRatios,
+    identity_holds,
+    identity_residual,
+    ratios_from_2x2,
+    rectangle_ratios,
+    table_determinant,
+    table_identity_residual,
+    verify_market_cap_table,
+    verify_rectangle,
+)
 
 from .hermite_bicubic import (
     DERIVATIVE_FUNCTIONALS,
@@ -26,6 +37,15 @@ from .local_spaces import (
 __all__ = [
     "AffineCoordinateMap",
     "transform_jet",
+    "RectangleRatios",
+    "rectangle_ratios",
+    "identity_residual",
+    "identity_holds",
+    "verify_rectangle",
+    "ratios_from_2x2",
+    "table_determinant",
+    "table_identity_residual",
+    "verify_market_cap_table",
     "DERIVATIVE_FUNCTIONALS",
     "GEOMETRIC_NODES",
     "interpolate",

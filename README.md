@@ -11,11 +11,15 @@ geometry programme.
 - Exact affine pullback for patch-coordinate changes.
 - Gradient and Hessian covariance under affine coordinate transformations.
 - **G2 affine coordinate jets**: exact, dimension-agnostic affine maps and complete scalar differential-jet transformations through arbitrary finite order.
-- **G3 general interface compatibility**: exact assembly of heterogeneous patch-local linear operators, multi-patch compatibility equations, residual evaluation and affine solution families.\n- **G1 general local spaces**: finite-dimensional basis representations,
+- **G3 general interface compatibility**: exact assembly of heterogeneous patch-local linear operators, multi-patch compatibility equations, residual evaluation and affine solution families.
+- **G1 general local spaces**: finite-dimensional basis representations,
   abstract linear functionals, exact interpolation systems, and explicit
   affine solution families for underdetermined data.
+- **R-r-rho rectangle identity**: exact rational evaluation and verification
+  of the geometric identity, with a derived positive 2x2-table formulation.
 - Reproducible tests for local unisolvence, exact interpolation, nullspace
-  freedom, inconsistent data, reflection, and derivative transformation laws.
+  freedom, inconsistent data, reflection, derivative transformation laws,
+  and the R-r-rho identity.
 
 ## Mathematical convention
 
@@ -40,6 +44,14 @@ Its nine geometric nodes form the tensor grid with coordinates `0, 1/2, 1`.
 The seven additional functionals are documented in
 `src/g9prsf/hermite_bicubic.py`. Their exact interpolation matrix has
 determinant `-1/262144`, so these sixteen functionals are unisolvent.
+
+The R-r-rho module implements the rectangle ratios
+`R=x/(w-x)`, `r=y/(h-y)`, and `rho=xy/(wh-xy)`. It also provides a
+derived mapping from a strictly positive 2x2 table to these ratios. Under
+that mapping, the identity holds exactly if and only if the table determinant
+`AD-BC` is zero. This is a rank-one (multiplicative-separability) restriction,
+not a universal property of empirical market-cap tables. See
+`docs/r-rho-identity.md` for the derivation, API, and interpretation limits.
 
 ## Run tests
 
