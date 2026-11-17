@@ -100,7 +100,8 @@ def test_cubic_implementation_matches_sympy_on_deterministic_exact_cases():
         expected=sp.resultant(P,Q,t)
         # SymPy may order unequal-degree inputs by degree. Correct the
         # standard antisymmetry sign to match our explicit p-first matrix.
-        sign = -1 if degree_p := (len(p)-1) < (degree_q := (len(q)-1)) and (degree_p*degree_q)%2 else 1
+        degree_p, degree_q = len(p)-1, len(q)-1
+        sign = -1 if degree_p < degree_q and (degree_p*degree_q)%2 else 1
         assert polynomial_resultant(p,q)==Fraction(int(expected)*sign,1)
 
 
