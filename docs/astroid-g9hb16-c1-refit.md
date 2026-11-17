@@ -12,47 +12,51 @@ preserving the four cusp endpoints.
 
 ## Exact construction
 
-Let an exact rational arc be parameterized by (s\in[0,1]), with midpoint
-(M=\gamma(1/2)), cusp endpoint (C=\gamma(s_c)), and exact midpoint
-tangent (T=\gamma'(1/2)).
+Let an exact rational arc be parameterized by s in [0, 1]. Let M be its
+midpoint, C its selected cusp endpoint, and T its exact tangent at s=1/2.
 
-For the first half, the local parameter satisfies
-(s=(1-u)/2), so the desired local derivative at the midpoint is
-(D_-= -T/2). For the second half,
-(s=(1+u)/2), so it is (D_+=T/2).
+For the first half, the local parameter satisfies s=(1-u)/2, so the desired
+local derivative at the midpoint is D_minus=-T/2. For the second half,
+s=(1+u)/2, so it is D_plus=T/2.
 
-For each coordinate, construct the unique cubic (p(u)) satisfying
+For each coordinate, construct the unique cubic p(u) satisfying:
 
-- (p(0)=M);
-- (p(1)=C);
-- (p'(0)=D_-) or (D_+), as appropriate;
-- (p'(1)=0), preserving the cusp endpoint.
+- p(0)=M;
+- p(1)=C;
+- p'(0)=D_minus or D_plus, as appropriate;
+- p'(1)=0, preserving the cusp endpoint.
 
-Writing (\Delta=C-M), the cubic is
+Writing Delta=C-M, the cubic is
 
-`p(u)=M+Du+(3\Delta-2D)u^2+(D-2\Delta)u^3.`
+```text
+p(u) = M + D*u + (3*Delta - 2*D)*u^2 + (D - 2*Delta)*u^3.
+```
 
 Its interior geometric sample is therefore
 
-`p(1/2)=(M+C)/2+D/8.`
+```text
+p(1/2) = (M + C)/2 + D/8.
+```
 
 The G9-HB16 9-position, 7-derivative interpolator is used without changing
 its interpolation matrix. The nine geometric data are the three values at
-(u=0,1/2,1), repeated at (v=0,1/2,1). The seven derivative data impose
+u=0, 1/2, 1, repeated at v=0, 1/2, 1. The seven derivative data impose
 the zero cusp derivative and zero transverse/mixed derivatives. The
-interior value at (u=1/2) is adjusted by the formula above; it is no longer
+interior value at u=1/2 is adjusted by the formula above; it is no longer
 required to equal the exact rational reference at the quarter point.
 
 ## Compatibility result
 
 The two oriented tangents at every regular midpoint are exactly equal to
-the exact reference tangent (T). The exact join diagnostic therefore
-reports C0 and C1 compatibility at all four midpoint joins, for every
-positive rational scale tested.
+the exact reference tangent T. The exact join diagnostic therefore reports
+C0 and C1 compatibility at all four midpoint joins, for every positive
+rational scale tested.
 
 The cusp derivative remains exactly zero. The determinant
 
-`x_{uu} y_{uuu} - y_{uu} x_{uuu}`
+```text
+x_uu*y_uuu - y_uu*x_uuu
+```
 
 remains nonzero at all eight cusp endpoints, so the semicubical cusp
 signature is retained. These are exact rational assertions, not floating
@@ -64,11 +68,11 @@ The refit preserves exact positions at the midpoint and cusp, and exact
 first-order tangent at the midpoint. It sacrifices exact interpolation of
 the interior quarter-point geometric sample.
 
-For scale (a=1), the five-sample coordinatewise maximum errors at
-(u\in\{0,1/4,1/2,3/4,1\}) fall into two symmetry classes:
+For scale a=1, the five-sample coordinatewise maximum errors at
+u in {0, 1/4, 1/2, 3/4, 1} fall into two symmetry classes:
 
-- (112344/3070625\approx0.03659);
-- (423/31250\approx0.013536).
+- 112344/3070625, approximately 0.03659;
+- 423/31250, approximately 0.013536.
 
 These are finite-sample errors only, not certified supremum-norm bounds.
 The exact rational reference remains unchanged and available for further
