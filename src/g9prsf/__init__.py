@@ -1,5 +1,6 @@
 """Exact-arithmetic primitives for G9PRSF experiments."""
 
+from .astroid import astroid_cusp_points, astroid_implicit_derivative, astroid_polynomial_terms
 from .coordinate_jets import AffineCoordinateMap, transform_jet
 from .corner_diagnostics import CornerDiagnostic, CornerMismatch, diagnose_corner
 from .edge_diagnostics import EdgeDiagnostic, EdgeMismatch, diagnose_edge
@@ -37,6 +38,9 @@ from .local_spaces import (
 )
 
 __all__ = [
+    "astroid_polynomial_terms",
+    "astroid_implicit_derivative",
+    "astroid_cusp_points",
     "AffineCoordinateMap",
     "transform_jet",
     "CornerDiagnostic",

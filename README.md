@@ -21,11 +21,12 @@ geometry programme.
 - **Edge-wide compatibility diagnostics**: exact comparison of polynomial
   derivative traces over an entire shared edge, with residual polynomials and
   first failed continuity order.
+- **Astroid singular-geometry benchmark**: exact degree-six implicit polynomial, rational partial derivatives, and four-cusp singularity checks.
 - **R-r-rho rectangle identity**: exact rational evaluation and verification
   of the geometric identity, with a derived positive 2x2-table formulation.
 - Reproducible tests for local unisolvence, exact interpolation, nullspace
   freedom, inconsistent data, reflection, derivative transformation laws,
-  corner and edge compatibility, and the R-r-rho identity.
+  corner and edge compatibility, the astroid cusp geometry, and the R-r-rho identity.
 
 ## Mathematical convention
 
@@ -77,6 +78,12 @@ that mapping, the identity holds exactly if and only if the table determinant
 `AD-BC` is zero. This is a rank-one (multiplicative-separability) restriction,
 not a universal property of empirical market-cap tables. See
 `docs/r-rho-identity.md` for the derivation, API, and interpretation limits.
+
+The astroid module supplies an exact implicit reference curve of degree six,
+with cusp points where the implicit gradient vanishes and the Hessian has rank
+one. This is a singular-geometry benchmark, not an assertion that one bicubic
+G9-HB16 patch represents the astroid exactly. See
+`docs/astroid-singular-geometry-benchmark.md`.
 
 ## Run tests
 
