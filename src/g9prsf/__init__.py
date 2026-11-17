@@ -1,6 +1,7 @@
 """Exact-arithmetic primitives for G9PRSF experiments."""
 
 from .coordinate_jets import AffineCoordinateMap, transform_jet
+from .corner_diagnostics import CornerDiagnostic, CornerMismatch, diagnose_corner
 from .rectangle_identity import (
     RectangleRatios,
     identity_holds,
@@ -37,6 +38,9 @@ from .local_spaces import (
 __all__ = [
     "AffineCoordinateMap",
     "transform_jet",
+    "CornerDiagnostic",
+    "CornerMismatch",
+    "diagnose_corner",
     "RectangleRatios",
     "rectangle_ratios",
     "identity_residual",
