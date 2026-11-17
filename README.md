@@ -23,6 +23,7 @@ geometry programme.
   first failed continuity order.
 - **Astroid singular-geometry benchmark**: exact degree-six implicit polynomial, rational partial derivatives, and four-cusp singularity checks.\n
 - **Piecewise-rational astroid arcs**: an exact four-arc rational reference cover with four preserved cusp vertices and exact implicit residual evaluation. See `docs/piecewise-rational-astroid-arcs.md`.\n- **Cusp-aware singularity markers**: exact preservation metadata for intrinsic singular points and local derivative-signature verification for all four astroid cusps. Markers do not waive regular interface compatibility. See `docs/cusp-aware-singularity-markers.md`.
+- **G9-HB16 astroid approximations**: eight exact bicubic half-arc patches with preserved cusp signatures, exact sampled-error diagnostics, and explicit regular-midpoint C1 mismatch reporting. See `docs/astroid-g9hb16-approximations.md`.
 - **R-r-rho rectangle identity**: exact rational evaluation and verification
   of the geometric identity, with a derived positive 2x2-table formulation.
 - Reproducible tests for local unisolvence, exact interpolation, nullspace

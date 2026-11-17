@@ -75,6 +75,28 @@ class AstroidArc:
         y = self.scale * _evaluate_polynomial(self.y_numerator, s) / denominator
         return x, y
 
+    def tangent(self, parameter: int | Fraction) -> tuple[Q, Q]:
+        """Return the exact first derivative (dx/ds, dy/ds)."""
+        s = _exact(parameter, "parameter")
+        if not 0 <= s <= 1:
+            raise ValueError("parameter must lie in [0, 1]")
+        denominator = _evaluate_polynomial(self.denominator, s)
+        denominator_derivative = _evaluate_polynomial(
+            tuple(i * self.denominator[i] for i in range(1, len(self.denominator))), s
+        )
+        derivatives = []
+        for numerator in (self.x_numerator, self.y_numerator):
+            numerator_value = _evaluate_polynomial(numerator, s)
+            numerator_derivative = _evaluate_polynomial(
+                tuple(i * numerator[i] for i in range(1, len(numerator))), s
+            )
+            derivatives.append(
+                self.scale
+                * (numerator_derivative * denominator - numerator_value * denominator_derivative)
+                / denominator**2
+            )
+        return derivatives[0], derivatives[1]
+
     def implicit_residual(self, parameter: int | Fraction) -> Q:
         """Evaluate the exact degree-six implicit astroid polynomial on the arc."""
         x, y = self.evaluate(parameter)
