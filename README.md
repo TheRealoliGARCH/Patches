@@ -28,6 +28,7 @@ geometry programme.
 - **C2-constrained astroid spline refit**: sixteen exact G9-HB16 segments, C2 continuity at all twelve regular subdivision joins, exact midpoint tangents, and preserved cusp signatures. Quarter-point adjustments minimize exact squared displacement. See `docs/astroid-g9hb16-c2-spline.md`.
 - **Certified C2 astroid approximation error**: exact Bernstein-form upper bounds and rational witnessed lower bounds for the global coordinate sup-error over all sixteen G9-HB16 segments. Subdivision tightens the enclosure without floating-point root finding. See `docs/astroid-error-bounds.md`.
 - **Same-parameter cubic-spline eliminant**: exact degree-aware Sylvester resultants for two planar cubic coordinate-difference polynomials, including lower-degree and zero-polynomial cases. A zero resultant detects a common complex parameter, not necessarily a real in-segment parameter. See `docs/cubic-spline-eliminant.md`.
+- **Mathematica-paper / SymPy cross-validation**: symbolic verification of the published quadratic-spline interpolation formulas, the quadratic eliminant (including its overall sign), and the cubic Sylvester eliminant, plus exact randomized checks of the runtime resultant implementation. See `docs/mathematica-sympy-cross-validation.md`.
 - **R-r-rho rectangle identity**: exact rational evaluation and verification
   of the geometric identity, with a derived positive 2x2-table formulation.
 - Reproducible tests for local unisolvence, exact interpolation, nullspace
