@@ -4,7 +4,13 @@ from .astroid import astroid_cusp_points, astroid_implicit_derivative, astroid_p
 from .coordinate_jets import AffineCoordinateMap, transform_jet
 from .corner_diagnostics import CornerDiagnostic, CornerMismatch, diagnose_corner
 from .edge_diagnostics import EdgeDiagnostic, EdgeMismatch, diagnose_edge
-from .singularity_diagnostics import (\n    AstroidCuspDiagnostic,\n    SingularityMarker,\n    astroid_cusp_marker,\n    diagnose_astroid_cusp,\n)\nfrom .rectangle_identity import (
+from .singularity_diagnostics import (
+    AstroidCuspDiagnostic,
+    SingularityMarker,
+    astroid_cusp_marker,
+    diagnose_astroid_cusp,
+)
+from .rectangle_identity import (
     RectangleRatios,
     identity_holds,
     identity_residual,
@@ -40,7 +46,11 @@ from .local_spaces import (
 __all__ = [
     "astroid_polynomial_terms",
     "astroid_implicit_derivative",
-    "astroid_cusp_points",\n    "SingularityMarker",\n    "AstroidCuspDiagnostic",\n    "astroid_cusp_marker",\n    "diagnose_astroid_cusp",
+    "astroid_cusp_points",
+    "SingularityMarker",
+    "AstroidCuspDiagnostic",
+    "astroid_cusp_marker",
+    "diagnose_astroid_cusp",
     "AffineCoordinateMap",
     "transform_jet",
     "CornerDiagnostic",
