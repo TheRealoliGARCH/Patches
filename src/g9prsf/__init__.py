@@ -2,6 +2,7 @@
 
 from .astroid import astroid_cusp_points, astroid_implicit_derivative, astroid_polynomial_terms
 from .real_roots import RealRootInterval, isolate_real_roots, polynomial_gcd
+from .bivariate_eliminant import IndependentParameterEliminant, independent_parameter_eliminant
 from .curve_intersections import RationalCurveIntersection, verify_rational_parameter_pairs
 from .cubic_eliminant import (
     SameParameterRealRootAnalysis,
@@ -73,6 +74,8 @@ from .local_spaces import (
 )
 
 __all__ = [
+    "IndependentParameterEliminant",
+    "independent_parameter_eliminant",
     "RationalCurveIntersection",
     "verify_rational_parameter_pairs",
     "RealRootInterval",
