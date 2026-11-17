@@ -9,6 +9,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Sequence
 
+from .real_roots import RealRootInterval, isolate_real_roots, polynomial_gcd
+
 ExactScalar = int | Fraction
 Polynomial = tuple[Fraction, ...]
 
@@ -149,4 +151,45 @@ def same_parameter_cubic_eliminant(
         y_difference=y_difference,
         resultant=resultant,
         status=status,
+    )
+
+
+@dataclass(frozen=True)
+class SameParameterRealRootAnalysis:
+    """Exact common-factor and real in-domain root analysis for spline pairs."""
+
+    x_difference: Polynomial
+    y_difference: Polynomial
+    common_factor: Polynomial
+    roots: tuple[RealRootInterval, ...]
+    status: str
+
+
+def same_parameter_real_roots(
+    first_x: Sequence[ExactScalar],
+    first_y: Sequence[ExactScalar],
+    second_x: Sequence[ExactScalar],
+    second_y: Sequence[ExactScalar],
+    lower: ExactScalar = 0,
+    upper: ExactScalar = 1,
+) -> SameParameterRealRootAnalysis:
+    """Certify shared real parameters by isolating roots of the coordinate gcd.
+
+    The common factor is the exact polynomial gcd of x1-x2 and y1-y2.
+    Roots are isolated only after both coordinate equalities have been
+    enforced algebraically. If both differences vanish identically, every
+    parameter is shared and the status is all_parameters.
+    """
+    x_difference = _subtract_polynomials(first_x, second_x)
+    y_difference = _subtract_polynomials(first_y, second_y)
+    if not x_difference and not y_difference:
+        isolate_real_roots((1,), lower, upper)
+        return SameParameterRealRootAnalysis((), (), (), (), "all_parameters")
+    common_factor = polynomial_gcd(
+        x_difference or (0,), y_difference or (0,)
+    )
+    roots = isolate_real_roots(common_factor or (0,), lower, upper)
+    status = "real_common_roots" if roots else "no_real_common_root_in_interval"
+    return SameParameterRealRootAnalysis(
+        x_difference, y_difference, common_factor, roots, status
     )
