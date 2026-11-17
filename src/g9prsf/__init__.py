@@ -1,6 +1,11 @@
 """Exact-arithmetic primitives for G9PRSF experiments."""
 
 from .astroid import astroid_cusp_points, astroid_implicit_derivative, astroid_polynomial_terms
+from .cubic_eliminant import (
+    SameParameterEliminant,
+    polynomial_resultant,
+    same_parameter_cubic_eliminant,
+)
 from .astroid_arcs import AstroidArc, astroid_arc_vertices, astroid_piecewise_arcs
 from .astroid_g9hb16 import (
     AstroidCuspSignature,
@@ -64,6 +69,9 @@ from .local_spaces import (
 )
 
 __all__ = [
+    "SameParameterEliminant",
+    "polynomial_resultant",
+    "same_parameter_cubic_eliminant",
     "astroid_polynomial_terms",
     "astroid_implicit_derivative",
     "astroid_cusp_points",
