@@ -21,13 +21,16 @@ geometry programme.
 - **Edge-wide compatibility diagnostics**: exact comparison of polynomial
   derivative traces over an entire shared edge, with residual polynomials and
   first failed continuity order.
-- **Astroid singular-geometry benchmark**: exact degree-six implicit polynomial, rational partial derivatives, and four-cusp singularity checks.\n
-- **Piecewise-rational astroid arcs**: an exact four-arc rational reference cover with four preserved cusp vertices and exact implicit residual evaluation. See `docs/piecewise-rational-astroid-arcs.md`.\n- **Cusp-aware singularity markers**: exact preservation metadata for intrinsic singular points and local derivative-signature verification for all four astroid cusps. Markers do not waive regular interface compatibility. See `docs/cusp-aware-singularity-markers.md`.
+- **Astroid singular-geometry benchmark**: exact degree-six implicit polynomial, rational partial derivatives, and four-cusp singularity checks.
+
+- **Piecewise-rational astroid arcs**: an exact four-arc rational reference cover with four preserved cusp vertices and exact implicit residual evaluation. See `docs/piecewise-rational-astroid-arcs.md`.
+- **Cusp-aware singularity markers**: exact preservation metadata for intrinsic singular points and local derivative-signature verification for all four astroid cusps. Markers do not waive regular interface compatibility. See `docs/cusp-aware-singularity-markers.md`.
 - **G9-HB16 astroid approximations**: eight exact bicubic half-arc patches with preserved cusp signatures, exact sampled-error diagnostics, and explicit regular-midpoint C1 mismatch reporting. See `docs/astroid-g9hb16-approximations.md`.
 - **C1-constrained astroid refit**: exact tangent matching at all four regular midpoint joins, while retaining all four cusp signatures and reporting the interior-sample approximation trade-off. See `docs/astroid-g9hb16-c1-refit.md`.
 - **C2-constrained astroid spline refit**: sixteen exact G9-HB16 segments, C2 continuity at all twelve regular subdivision joins, exact midpoint tangents, and preserved cusp signatures. Quarter-point adjustments minimize exact squared displacement. See `docs/astroid-g9hb16-c2-spline.md`.
 - **Certified C2 astroid approximation error**: exact Bernstein-form upper bounds and rational witnessed lower bounds for the global coordinate sup-error over all sixteen G9-HB16 segments. Subdivision tightens the enclosure without floating-point root finding. See `docs/astroid-error-bounds.md`.
 - **Same-parameter cubic-spline eliminant**: exact degree-aware Sylvester resultants for two planar cubic coordinate-difference polynomials, including lower-degree and zero-polynomial cases. A zero resultant detects a common complex parameter, not necessarily a real in-segment parameter. See `docs/cubic-spline-eliminant.md`.
+- **Exact real-root isolation**: square-free reduction and rational Sturm-sequence certificates for distinct real roots in closed parameter intervals, including endpoint roots and repeated-root handling. See `docs/exact-real-root-isolation.md`.
 - **Mathematica-paper / SymPy cross-validation**: symbolic verification of the published quadratic-spline interpolation formulas, the quadratic eliminant (including its overall sign), and the cubic Sylvester eliminant, plus exact randomized checks of the runtime resultant implementation. See `docs/mathematica-sympy-cross-validation.md`.
 - **R-r-rho rectangle identity**: exact rational evaluation and verification
   of the geometric identity, with a derived positive 2x2-table formulation.
