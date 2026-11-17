@@ -4,6 +4,7 @@ import pytest
 
 from g9prsf.astroid_g9hb16 import (
     astroid_g9hb16_approximations,
+    astroid_g9hb16_c1_approximations,
     diagnose_astroid_half_arc_joins,
 )
 from g9prsf.astroid_arcs import astroid_piecewise_arcs
@@ -79,9 +80,6 @@ def test_sampled_error_requires_at_least_one_sample():
     patch = astroid_g9hb16_approximations(1)[0]
     with pytest.raises(ValueError, match="at least one"):
         patch.sampled_max_error(())
-
-
-from g9prsf.astroid_g9hb16 import astroid_g9hb16_c1_approximations
 
 
 @pytest.mark.parametrize("scale", [F(1), F(5, 3), F(7, 2)])
