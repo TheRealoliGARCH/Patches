@@ -10,6 +10,12 @@ from .astroid_g9hb16 import (
     astroid_g9hb16_c1_approximations,
     diagnose_astroid_half_arc_joins,
 )
+from .astroid_g9hb16_c2 import (
+    AstroidC2JoinDiagnostic,
+    AstroidC2SegmentPatch,
+    astroid_g9hb16_c2_approximations,
+    diagnose_astroid_c2_joins,
+)
 from .coordinate_jets import AffineCoordinateMap, transform_jet
 from .corner_diagnostics import CornerDiagnostic, CornerMismatch, diagnose_corner
 from .edge_diagnostics import EdgeDiagnostic, EdgeMismatch, diagnose_edge
@@ -65,6 +71,10 @@ __all__ = [
     "astroid_g9hb16_approximations",
     "astroid_g9hb16_c1_approximations",
     "diagnose_astroid_half_arc_joins",
+    "AstroidC2JoinDiagnostic",
+    "AstroidC2SegmentPatch",
+    "astroid_g9hb16_c2_approximations",
+    "diagnose_astroid_c2_joins",
     "SingularityMarker",
     "AstroidCuspDiagnostic",
     "astroid_cusp_marker",
