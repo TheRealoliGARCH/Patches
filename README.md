@@ -21,7 +21,8 @@ geometry programme.
 - **Edge-wide compatibility diagnostics**: exact comparison of polynomial
   derivative traces over an entire shared edge, with residual polynomials and
   first failed continuity order.
-- **Astroid singular-geometry benchmark**: exact degree-six implicit polynomial, rational partial derivatives, and four-cusp singularity checks.
+- **Astroid singular-geometry benchmark**: exact degree-six implicit polynomial, rational partial derivatives, and four-cusp singularity checks.\n
+- **Cusp-aware singularity markers**: exact preservation metadata for intrinsic singular points and local derivative-signature verification for all four astroid cusps. Markers do not waive regular interface compatibility. See `docs/cusp-aware-singularity-markers.md`.
 - **R-r-rho rectangle identity**: exact rational evaluation and verification
   of the geometric identity, with a derived positive 2x2-table formulation.
 - Reproducible tests for local unisolvence, exact interpolation, nullspace
