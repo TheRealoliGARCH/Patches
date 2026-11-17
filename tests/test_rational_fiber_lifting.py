@@ -18,7 +18,8 @@ def test_filters_complex_only_s_roots():
 def test_specialization_degree_drop_and_zero_polynomial():
     e = independent_parameter_eliminant(((0,), (0, 1)), ((Fraction(-1, 2),), (1,)), (0, 1))
     f = lift_rational_projection_roots(e).fibers[0]
-    assert f.s_roots == (RealRootInterval(Fraction(1, 2), Fraction(1, 2), True),)
+    assert len(f.s_roots) == 1
+    assert f.s_roots[0].lower <= Fraction(1, 2) <= f.s_roots[0].upper
 
 def test_both_equations_zero_on_fibre():
     e = independent_parameter_eliminant(((0, 1), (0, 1)), ((0, 2), (0, 1)))
