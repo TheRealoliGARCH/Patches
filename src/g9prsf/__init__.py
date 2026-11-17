@@ -2,6 +2,13 @@
 
 from .astroid import astroid_cusp_points, astroid_implicit_derivative, astroid_polynomial_terms
 from .astroid_arcs import AstroidArc, astroid_arc_vertices, astroid_piecewise_arcs
+from .astroid_g9hb16 import (
+    AstroidCuspSignature,
+    AstroidHalfArcPatch,
+    AstroidJoinDiagnostic,
+    astroid_g9hb16_approximations,
+    diagnose_astroid_half_arc_joins,
+)
 from .coordinate_jets import AffineCoordinateMap, transform_jet
 from .corner_diagnostics import CornerDiagnostic, CornerMismatch, diagnose_corner
 from .edge_diagnostics import EdgeDiagnostic, EdgeMismatch, diagnose_edge
@@ -51,6 +58,11 @@ __all__ = [
     "AstroidArc",
     "astroid_piecewise_arcs",
     "astroid_arc_vertices",
+    "AstroidCuspSignature",
+    "AstroidHalfArcPatch",
+    "AstroidJoinDiagnostic",
+    "astroid_g9hb16_approximations",
+    "diagnose_astroid_half_arc_joins",
     "SingularityMarker",
     "AstroidCuspDiagnostic",
     "astroid_cusp_marker",
