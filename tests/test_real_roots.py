@@ -14,7 +14,7 @@ def test_endpoint_roots_are_exact_singletons():
     )
 
 def test_repeated_root_is_reported_once():
-    roots = isolate_real_roots((Fraction(1, 4), 0, Fraction(-3, 4), 1))
+    roots = isolate_real_roots((Fraction(1, 4), Fraction(-3, 4), 0, 1))
     assert len(roots) == 1
     assert roots[0].lower < Fraction(1, 2) < roots[0].upper
 
