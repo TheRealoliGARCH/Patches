@@ -10,6 +10,11 @@ from .astroid_g9hb16 import (
     astroid_g9hb16_c1_approximations,
     diagnose_astroid_half_arc_joins,
 )
+from .astroid_error_bounds import (
+    AstroidGlobalErrorCertificate,
+    AstroidSegmentErrorCertificate,
+    certify_astroid_c2_error,
+)
 from .astroid_g9hb16_c2 import (
     AstroidC2JoinDiagnostic,
     AstroidC2SegmentPatch,
@@ -75,6 +80,9 @@ __all__ = [
     "AstroidC2SegmentPatch",
     "astroid_g9hb16_c2_approximations",
     "diagnose_astroid_c2_joins",
+    "AstroidGlobalErrorCertificate",
+    "AstroidSegmentErrorCertificate",
+    "certify_astroid_c2_error",
     "SingularityMarker",
     "AstroidCuspDiagnostic",
     "astroid_cusp_marker",
