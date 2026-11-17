@@ -7,6 +7,7 @@ from .astroid_g9hb16 import (
     AstroidHalfArcPatch,
     AstroidJoinDiagnostic,
     astroid_g9hb16_approximations,
+    astroid_g9hb16_c1_approximations,
     diagnose_astroid_half_arc_joins,
 )
 from .coordinate_jets import AffineCoordinateMap, transform_jet
@@ -62,6 +63,7 @@ __all__ = [
     "AstroidHalfArcPatch",
     "AstroidJoinDiagnostic",
     "astroid_g9hb16_approximations",
+    "astroid_g9hb16_c1_approximations",
     "diagnose_astroid_half_arc_joins",
     "SingularityMarker",
     "AstroidCuspDiagnostic",

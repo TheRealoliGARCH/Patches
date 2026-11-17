@@ -4,6 +4,7 @@ import pytest
 
 from g9prsf.astroid_g9hb16 import (
     astroid_g9hb16_approximations,
+    astroid_g9hb16_c1_approximations,
     diagnose_astroid_half_arc_joins,
 )
 from g9prsf.astroid_arcs import astroid_piecewise_arcs
@@ -79,3 +80,54 @@ def test_sampled_error_requires_at_least_one_sample():
     patch = astroid_g9hb16_approximations(1)[0]
     with pytest.raises(ValueError, match="at least one"):
         patch.sampled_max_error(())
+
+
+@pytest.mark.parametrize("scale", [F(1), F(5, 3), F(7, 2)])
+def test_c1_refit_makes_all_regular_midpoint_joins_exactly_compatible(scale):
+    patches = astroid_g9hb16_c1_approximations(scale)
+    diagnostics = diagnose_astroid_half_arc_joins(patches)
+    assert len(diagnostics) == 4
+    assert all(item.c0_compatible and item.c1_compatible for item in diagnostics)
+    assert all(item.tangent_residual == (F(0), F(0)) for item in diagnostics)
+
+    arcs = astroid_piecewise_arcs(scale)
+    for diagnostic, arc in zip(diagnostics, arcs):
+        assert diagnostic.first_half_tangent == arc.tangent(F(1, 2))
+        assert diagnostic.second_half_tangent == arc.tangent(F(1, 2))
+
+
+@pytest.mark.parametrize("scale", [F(1), F(5, 3), F(3)])
+def test_c1_refit_preserves_all_cusp_signatures_and_endpoint_positions(scale):
+    patches = astroid_g9hb16_c1_approximations(scale)
+    assert len(patches) == 8
+    for patch in patches:
+        cusp_parameter = F(0) if patch.half == "start" else F(1)
+        assert patch.evaluate(0) == patch.arc.evaluate(F(1, 2))
+        assert patch.evaluate(1) == patch.arc.evaluate(cusp_parameter)
+        signature = patch.cusp_signature()
+        assert signature.first_derivative == (F(0), F(0))
+        assert signature.is_semicubical
+        assert signature.determinant != 0
+
+
+def test_c1_refit_adjusts_interior_geometric_sample_and_reports_exact_error():
+    patches = astroid_g9hb16_c1_approximations(1)
+    assert any(
+        patch.coordinate_error(F(1, 2)) != (F(0), F(0))
+        for patch in patches
+    )
+    samples = (F(0), F(1, 4), F(1, 2), F(3, 4), F(1))
+    for patch in patches:
+        error = patch.sampled_max_error(samples)
+        assert isinstance(error, F)
+        assert error >= 0
+        assert patch.coordinate_error(0) == (F(0), F(0))
+        assert patch.coordinate_error(1) == (F(0), F(0))
+
+
+def test_c1_refit_is_transversely_constant():
+    for patch in astroid_g9hb16_c1_approximations(F(2)):
+        for u in (F(0), F(1, 3), F(1)):
+            reference = patch.evaluate(u, F(0))
+            assert patch.evaluate(u, F(1, 2)) == reference
+            assert patch.evaluate(u, F(1)) == reference

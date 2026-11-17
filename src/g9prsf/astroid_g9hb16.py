@@ -194,6 +194,69 @@ def astroid_g9hb16_approximations(
     return tuple(patches)
 
 
+def _c1_coordinate_coefficients(
+    arc: AstroidArc, half: str, coordinate: int
+) -> tuple[Q, ...]:
+    """Fit one coordinate with prescribed midpoint and cusp tangents.
+
+    The exact midpoint and cusp positions are retained. The interior geometric
+    sample at u=1/2 is adjusted so the cubic has the prescribed derivative at
+    u=0 and zero derivative at the cusp u=1. This is the unique cubic satisfying
+    those four scalar Hermite conditions.
+    """
+    midpoint = arc.evaluate(Q(1, 2))[coordinate]
+    cusp_parameter = Q(0) if half == "start" else Q(1)
+    parameter_scale = Q(-1, 2) if half == "start" else Q(1, 2)
+    cusp_value = arc.evaluate(cusp_parameter)[coordinate]
+    midpoint_derivative = arc.tangent(Q(1, 2))[coordinate] * parameter_scale
+    adjusted_middle = (
+        midpoint + (cusp_value - midpoint) / 2 + midpoint_derivative / 8
+    )
+    values_by_u = {
+        Q(0): midpoint,
+        Q(1, 2): adjusted_middle,
+        Q(1): cusp_value,
+    }
+    values = tuple(values_by_u[u] for u, _v in GEOMETRIC_NODES)
+    cusp_derivative = arc.tangent(cusp_parameter)[coordinate] * parameter_scale
+    derivatives = (
+        cusp_derivative,
+        Q(0),
+        Q(0),
+        Q(0),
+        Q(0),
+        Q(0),
+        cusp_derivative,
+    )
+    return interpolate(values, derivatives)
+
+
+def astroid_g9hb16_c1_approximations(
+    scale: int | Fraction,
+) -> tuple[AstroidHalfArcPatch, ...]:
+    """Build eight exact G9-HB16 half-arcs with C1-compatible midpoint joins.
+
+    Each half retains the exact rational reference positions at its midpoint
+    and cusp. The interior u=1/2 geometric sample is adjusted to impose the
+    exact reference tangent at the shared midpoint. The cusp derivative stays
+    zero, and all transverse/mixed derivative data remain zero.
+    """
+    arcs = astroid_piecewise_arcs(scale)
+    patches = []
+    for arc in arcs:
+        for half, cusp in (("start", arc.start_cusp), ("end", arc.end_cusp)):
+            patches.append(
+                AstroidHalfArcPatch(
+                    arc=arc,
+                    half=half,
+                    cusp=cusp,
+                    x_coefficients=_c1_coordinate_coefficients(arc, half, 0),
+                    y_coefficients=_c1_coordinate_coefficients(arc, half, 1),
+                )
+            )
+    return tuple(patches)
+
+
 def diagnose_astroid_half_arc_joins(
     patches: Sequence[AstroidHalfArcPatch],
 ) -> tuple[AstroidJoinDiagnostic, ...]:
