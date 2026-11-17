@@ -45,7 +45,7 @@ def test_rejects_nonintersections_and_filters_out_of_domain_candidates():
 def test_duplicate_candidates_are_returned_once_and_sorted():
     result = verify_rational_parameter_pairs(
         (0, 1), (0, 1),
-        (0, 1), (0, 2),
+        (0, 1), (0, 1),
         [(1, 1), (0, 0), (1, 1)],
     )
     assert [(item.first_parameter, item.second_parameter) for item in result] == [
